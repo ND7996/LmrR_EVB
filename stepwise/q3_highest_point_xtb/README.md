@@ -2,6 +2,7 @@
 
 ## Decisions (from the user, 29 Dec 2026)
 - Calibration target: the highest point on the combined profile of step 1 (R -> I) and step 2 (I -> P). Full-reaction barrier 20 kcal/mol (user-supplied; not yet confirmed against the Roelfes paper).
+- Boundary: spherical droplet (SCAAS) only for every run. No periodic boxes.
 - Charges: xTB charges only. No VeloxChem partial charges exist yet.
 
 ## Charge source per state
