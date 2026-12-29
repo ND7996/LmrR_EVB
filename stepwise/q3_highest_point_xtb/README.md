@@ -8,17 +8,13 @@
 Source: `D:\PhD_Thesis\LmrR_EVB\charges\fast_lmrr_5QM\xtb_preparation\<step>\<state>_xtb_charges.csv`
 (GFN2 protocol in `xtb_preparation/`; columns atom_index, atomic_number, element, covCN, charge, C6AA, alpha).
 
-| Step | State | xTB status | Imaginary modes | Note |
+| Leg | Role | xTB status | Imaginary modes | Note |
 |---|---|---|---|---|
-| 1 | RS1_1 | ok | 0 | |
-| 1 | TS1_2 | ok | 0 | |
-| 1 | PS1_2 | ok | 0 | |
-| 1 | RS1_2b | ok | 1 | not a true minimum; provisional |
-| 1 | TS1_2b | ok | 0 | |
-| 1 | PS1_3 | ok | 1 | not a true minimum; provisional |
-| 2 | RS2_1 | ok | 0 | |
-| 2 | TS2_1a | ok | 0 | |
-| 2 | PS2_2 | FAILED | - | row corrupted in `xTB_all_15_structures.csv`; excluded until rerun |
+| RS1_1_to_TS1_2 | RS / TS / PS | ok / ok / ok | 0 / 0 / 0 | |
+| TS1_2_to_PS1_2b | RS / TS / PS | ok / ok / ok | 0 / 0 / 0 | |
+| RS1_2b_to_PS1_3 | RS / TS / PS | ok / ok / ok | 1 / 0 / 1 | RS and PS not true minima; provisional |
+| RS2_1_to_TS2_1a | RS / TS / PS | ok / ok / FAILED | 0 / 0 / - | PS row corrupted in `xTB_all_15_structures.csv`; excluded until rerun |
+| TS2_1a_to_PS2_2 | RS / TS / PS | ok / ok / ok | 0 / 0 / 0 | |
 
 ## Status
 - Not built: no OpenMM system, no SCAAS sphere, no FEP windows.
