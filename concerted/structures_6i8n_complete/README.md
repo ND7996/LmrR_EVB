@@ -10,6 +10,6 @@ The concerted names use WT2 numbering. In `6i8n_complete.pdb` every residue from
 
 ## Open points
 - ILE15A: complete residue 15 is the HOX (pAF) HETATM plus an ASN. This mutant is mapped to complete residue 16 (ILE). Confirm before using it.
-- The wild-type file has alternate locations (46 atom lines with altLoc A/B). Mutants keep altLoc A/blank only. Decide how to handle altLocs before setup.
+- The wild-type file is used exactly as supplied, including its 46 alternate-location atom lines. Mutants change only the mutated residues; every other line is identical to the supplied file. Inside a mutated residue only altLoc A/blank atoms are kept, because a truncated residue needs one position per atom.
 - A11L and A91E have incomplete side chains, the same as the concerted files: the residue is renamed to LEU/GLU but keeps only backbone + CB, because the original residue is ALA. Rebuild the side chains before use.
 - Mutants are truncations with no side-chain rebuild or hydrogens, as in the earlier concerted set. They are not yet minimised, solvated or parameterised. No charges (see `stepwise/charge_audit.md`).
