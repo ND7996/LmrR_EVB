@@ -26,3 +26,16 @@ Notes:
 1. Do not treat any xTB set as the final charge set.
 2. Run ORCA (cluster) and RESP for the states listed in the METHODS reference (`charges/METHODS.json`: B3LYP-D3BJ/def2-SVP as reference). This is the only route to DFT-quality charges.
 3. Until then, the GFN2_tight/GFN2_normal sets are the only ones with correct TS counts for both steps, but they lack RS1_2b and RS2_1 charges.
+
+## Full charges folder (D:\PhD_Thesis\LmrR_EVB\charges), checked 29 Dec 2026
+
+| location | what it contains | charges? |
+|---|---|---|
+| `fast_lmrr_5QM/` | xTB GFN1/GFN2 geometries and charges (see above); ORCA/RESP inputs, no outputs | xTB only |
+| `fast_lmrr_evb_qm/` | `qm_reference_for_evb/summaries/qm_state_summary.csv`: all 15 states use `charge_source = xTB:charges`; `five_functional_DFT/`: inputs for TPSSh-D3BJ, PBEh-3c, B3PW91-D3BJ, PBE0-D3BJ, M06 (no outputs); `xTB_screening/`: 5 steps | xTB only |
+| `qm_reference_for_evb/<functional>/` (B3LYP_def2SVP, PBE0_def2SVP, PBE0_def2TZVP, PBE0-DH_def2TZVP, wB97M-V_def2TZVP, wB97X-V_def2TZVP) | inputs and README per state; `charges/` and `energy/` folders are empty | none |
+| `fast_lmrr_evb_qm/all_hybrid_qm/<functional>/` | `energy/` folders for each state, all empty | none |
+| `QM/vlx_20260731_35fc9548.h5` (GitHub clone) | one VeloxChem SCF: B3LYP/def2-SVP, 57 atoms, charge 0, multiplicity 1, E = -1243.961681 Eh, dipole present. No partial charges and no state label | not charges |
+| `products/` | IMI, PRD substrate parameter files | no |
+
+Result: no DFT (ORCA or VeloxChem) RESP charges exist for any state. The only DFT output is one B3LYP/def2-SVP single point, and it does not identify its geometry. `xtb_preparation/*/g98.out` is xTB frequency output in Gaussian format, not a DFT run. The `*_mulliken_charges.csv` in `xtb_preparation/RS1_1_to_TS1_2` has values such as 1.0 and 1.05 that are not Mulliken charges, so do not use it.
