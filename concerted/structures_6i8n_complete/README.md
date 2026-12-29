@@ -2,7 +2,7 @@
 
 - `6i8n_complete.pdb`: wild type, copied from `D:\PhD_Thesis\LmrR_EVB\stepwise\structures\WT_LMRR_PAF\6i8n_complete.pdb`. Contains the HOX (pAF) HETATM on residue 15 of chain A.
 - `make_mutants.py`: builds the mutants. Rule as in `concerted/structures/prep_mutants.py` (keep N, CA, C, O, CB; rename to ALA), applied to both chains.
-- `mutants/<NAME>.pdb`: the 18 mutants from `concerted/structures/mutations/` (ARG10A ... VAL98A).
+- `mutants/<NAME>.pdb`: the 20 mutants present in concerted: 18 alanine mutants (ARG10A ... VAL98A, from `concerted/structures/mutations/`) plus A11L and A91E (from `concerted/structures/A11L_mutant.pdb` and `A91E_mutant.pdb`).
 - `mutant_map.csv`: WT2 residue number (name used in the concerted list) vs the residue number in `6i8n_complete.pdb`.
 
 ## Numbering
@@ -11,4 +11,5 @@ The concerted names use WT2 numbering. In `6i8n_complete.pdb` every residue from
 ## Open points
 - ILE15A: complete residue 15 is the HOX (pAF) HETATM plus an ASN. This mutant is mapped to complete residue 16 (ILE). Confirm before using it.
 - The wild-type file has alternate locations (46 atom lines with altLoc A/B). Mutants keep altLoc A/blank only. Decide how to handle altLocs before setup.
+- A11L and A91E have incomplete side chains, the same as the concerted files: the residue is renamed to LEU/GLU but keeps only backbone + CB, because the original residue is ALA. Rebuild the side chains before use.
 - Mutants are truncations with no side-chain rebuild or hydrogens, as in the earlier concerted set. They are not yet minimised, solvated or parameterised. No charges (see `stepwise/charge_audit.md`).

@@ -19,9 +19,20 @@ WT2_NAME = {'ARG10A': 'ARG', 'ASN14A': 'ASN', 'ASN18A': 'ASN', 'ASN87A': 'ASN', 
             'GLU7A': 'GLU', 'ILE15A': 'ILE', 'LEU17A': 'LEU', 'LEU9A': 'LEU', 'LYS100A': 'LYS', 'LYS21A': 'LYS',
             'MET88A': 'MET', 'PHE92A': 'PHE', 'SER94A': 'SER', 'SER96A': 'SER', 'TRP95A': 'TRP', 'VAL98A': 'VAL'}
 KEEP = {'N', 'CA', 'C', 'O', 'CB'}
+# Non-alanine mutants from concerted (prep_mutants.py / nonalaninemutants.py). Same rule as prep_mutants.py:
+# rename the residue and keep only the backbone plus the atoms the new residue needs. The original side chains are
+# ALA (only CB), so these come out with backbone + CB only (incomplete), as in the concerted A11L/A91E files.
+EXTRA = {'A11L': ('ALA', 'LEU', 11, {'N', 'CA', 'C', 'O', 'CB', 'CG', 'CD1', 'CD2'}),
+         'A91E': ('ALA', 'GLU', 91, {'N', 'CA', 'C', 'O', 'CB', 'CG', 'CD', 'OE1', 'OE2'})}
 
 def complete_number(wt2_num):
     return wt2_num if wt2_num <= 14 else wt2_num + 1
+
+ALL_JOBS = []
+for mut, wt2 in MUTS.items():
+    ALL_JOBS.append((mut, wt2, WT2_NAME[mut], 'ALA', KEEP))
+for mut, (old, new, wt2, allowed) in EXTRA.items():
+    ALL_JOBS.append((mut, wt2, old, new, allowed))
 
 lines = WT.read_text().splitlines(keepends=True)
 names = {}  # (chain, residue number) -> residue name
@@ -32,22 +43,22 @@ CHAINS = sorted({c for c, _ in names})  # both monomers of the homodimer, as in 
 
 OUT.mkdir(exist_ok=True)
 rows = []
-for mut, wt2 in MUTS.items():
+for mut, wt2, old, new, allowed in ALL_JOBS:
     num = complete_number(wt2)
     found = {c: names.get((c, num)) for c in CHAINS}
-    if any(v != WT2_NAME[mut] for v in found.values()):
-        raise SystemExit(f'{mut}: complete residue {num} is {found}, expected {WT2_NAME[mut]}')
+    if any(v != old for v in found.values()):
+        raise SystemExit(f'{mut}: complete residue {num} is {found}, expected {old}')
     out = []
     for l in lines:
         if l.startswith('ATOM') and int(l[22:26]) == num:
             # keep altloc ' ' or 'A' only (the complete file has duplicated atoms with altloc A/B)
-            if l[12:16].strip() in KEEP and l[16] in (' ', 'A'):
-                out.append(l[:16] + ' ' + l[17:17] + 'ALA' + l[20:])
+            if l[12:16].strip() in allowed and l[16] in (' ', 'A'):
+                out.append(l[:16] + ' ' + l[17:17] + new + l[20:])
         else:
             out.append(l)
     (OUT / f'{mut}.pdb').write_text(''.join(out))
     n_atoms = sum(1 for l in out if l.startswith('ATOM') and int(l[22:26]) == num)
-    rows.append({'mutant': mut, 'wt2_residue': wt2, 'complete_residue': num, 'wt_resname': WT2_NAME[mut], 'chains_mutated': len(CHAINS), 'atoms_kept': n_atoms})
+    rows.append({'mutant': mut, 'wt2_residue': wt2, 'complete_residue': num, 'wt_resname': old, 'new_resname': new, 'chains_mutated': len(CHAINS), 'atoms_kept': n_atoms})
 with open(HERE / 'mutant_map.csv', 'w', newline='') as f:
     w = csv.DictWriter(f, fieldnames=list(rows[0]))
     w.writeheader(); w.writerows(rows)
