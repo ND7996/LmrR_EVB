@@ -1,0 +1,45 @@
+# Conda environment for the LmrR_EVB QM / charge-derivation work (charges/, QM/).
+#
+#   conda env create -f env/environment.yml
+#   conda activate lmrr-evb
+#   python -m ipykernel install --user --name lmrr-evb --display-name "LmrR EVB"
+#
+# Verified to solve on macOS arm64 (Apple Silicon) and linux-64. Every QM
+# package below has a native osx-arm64 build -- no Rosetta, no emulation.
+#
+# The `veloxchem` channel is REQUIRED and must stay: VeloxChem's osx-arm64
+# build is published there, not on conda-forge. Do not pin python below 3.13
+# either -- the osx-arm64 VeloxChem 1.0.0 build is py313 only, and pinning
+# 3.12 makes the solve fail with PackagesNotFoundError.
+#
+# NEVER commit the materialised environment directory. See env/README.md.
+# The Q/EVB production side (qprep5, qdyn5, qfep5, Qtools) is NOT in here --
+# it is a separate Fortran/Python stack installed on the compute cluster.
+name: lmrr-evb
+channels:
+  - conda-forge
+  - veloxchem
+dependencies:
+  - python=3.13
+  # notebook / interactive layer
+  - jupyterlab
+  - notebook
+  - ipykernel
+  - ipywidgets
+  # numerics and plotting
+  - numpy
+  - scipy
+  - pandas
+  - matplotlib
+  - h5py
+  # chemistry / QM
+  - rdkit
+  - openmm
+  - py3dmol
+  - xtb              # the CLI binary, used by the charges/ notebooks
+  - xtb-python
+  - dftd4-python
+  - veloxchem
+  - pip
+  - pip:
+      - -r requirements-pip.txt

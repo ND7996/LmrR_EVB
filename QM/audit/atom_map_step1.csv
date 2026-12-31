@@ -1,0 +1,58 @@
+serial,atom_name,element,component,role,source
+1,N2,N,pAF_cap,catalytic para-amino N,PAF/IMI N2
+2,C9,C,pAF_cap,aryl C bonded to N2,PAF/IMI C9
+3,C7,C,pAF_cap,aryl C,PAF/IMI C7
+4,C4,C,pAF_cap,aryl C,PAF/IMI C4
+5,C3,C,pAF_cap,aryl C bonded to side chain,PAF/IMI C3
+6,C5,C,pAF_cap,aryl C,PAF/IMI C5
+7,C8,C,pAF_cap,aryl C,PAF/IMI C8
+8,C1,C,pAF_cap,pAF beta CH2,PAF/IMI C1
+9,C2,C,pAF_cap,"capped pAF alpha carbon, CH3",PAF/IMI C2
+10,C10,C,enal,aldehyde/iminium carbon,IMI C10
+11,C11,C,enal,enal alpha carbon,IMI C11
+12,C12,C,enal,enal beta carbon; FC bond site,IMI C12
+13,C13,C,enal,enal gamma carbon,IMI C13
+14,C14,C,enal,enal delta carbon,IMI C14
+15,C15,C,enal,enal terminal carbon,IMI C15
+16,O1,O,enal,aldehyde O; departing water O,PRD O1/mechanism O
+27,O3,O,catalytic_water,water/hydroxide proton shuttle,WAT O3
+28,H4,H,pAF_cap,N-H retained on catalyst,IMI H4
+29,H22,H,pAF_cap,N proton shuttled in steps 1.2/1.3,PAF H22
+30,H11,H,pAF,aryl H on C7,PAF H11
+31,H9,H,pAF,aryl H on C4,PAF H9
+32,H10,H,pAF,aryl H on C5,PAF H10
+33,H12,H,pAF,aryl H on C8,PAF H12
+34,H6,H,pAF,pAF beta-CH2 H,PAF H6
+35,H7,H,pAF,pAF beta-CH2 H,PAF H7
+36,H8,H,pAF_backbone,pAF alpha H,PAF H8
+37,H2,H,pAF_backbone,backbone amide N-H,PAF H2
+38,H,H,NME_cap,NME amide N-H,generated standard NME cap
+39,H12,H,enal,aldehyde/iminium carbon H,IMI H12
+40,H13,H,enal,alpha H retained,IMI H13
+41,H14,H,enal,beta H,IMI H14
+42,H15,H,enal,gamma H,IMI H15
+43,H16,H,enal,gamma H,IMI H16
+44,H17,H,enal,delta H,IMI H17
+45,H18,H,enal,delta H,IMI H18
+46,H19,H,enal,terminal H,IMI H19
+47,H20,H,enal,terminal H,IMI H20
+48,H21,H,enal,terminal H,IMI H21
+58,H22,H,catalytic_water,water proton transferred to O1,WAT H22
+59,H23,H,catalytic_water,water/hydroxide retained H,WAT H23
+60,O3,O,second_base_water,second explicit water-derived acid/base,added from mechanism
+61,H22,H,second_base_water,water-2 transferable proton,added from mechanism
+62,H23,H,second_base_water,water-2 retained proton,added from mechanism
+63,N1,N,pAF_backbone,pAF backbone amide N,PAF N1
+64,C6,C,pAF_backbone,pAF backbone carbonyl C,PAF C6
+65,O2,O,pAF_backbone,pAF backbone carbonyl O,PAF O2
+66,CH3,C,ACE_cap,ACE methyl C,generated standard ACE cap
+67,C,C,ACE_cap,ACE carbonyl C,generated standard ACE cap
+68,O,O,ACE_cap,ACE carbonyl O,generated standard ACE cap
+69,HH31,H,ACE_cap,ACE methyl H,generated standard ACE cap
+70,HH32,H,ACE_cap,ACE methyl H,generated standard ACE cap
+71,HH33,H,ACE_cap,ACE methyl H,generated standard ACE cap
+72,N,N,NME_cap,NME amide N,generated standard NME cap
+73,CH3,C,NME_cap,NME methyl C,generated standard NME cap
+74,HH31,H,NME_cap,NME methyl H,generated standard NME cap
+75,HH32,H,NME_cap,NME methyl H,generated standard NME cap
+76,HH33,H,NME_cap,NME methyl H,generated standard NME cap

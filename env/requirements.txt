@@ -1,0 +1,14 @@
+# Pure-pip fallback for the ANALYSIS-ONLY subset (plots, CSV/JSON handling,
+# LaTeX table generation). Enough to re-run concerted/analysis/*.py and the
+# figure scripts, NOT enough for the QM notebooks in charges/ -- xtb, dftd4,
+# openmm and veloxchem are conda-only and need env/environment.yml.
+#
+#   python3 -m venv .venv && source .venv/bin/activate
+#   pip install -r env/requirements.txt
+numpy>=1.26
+scipy>=1.11
+pandas>=2.1
+matplotlib>=3.8
+h5py>=3.10
+jupyterlab>=4.0
+ipykernel>=6.29

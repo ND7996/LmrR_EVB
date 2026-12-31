@@ -1,3 +1,21 @@
+# ---------------------------------------------------------------------------
+# HISTORICAL RECORD -- DO NOT USE THE NUMBERS BELOW.
+#
+# This script is the only place the 21 published EVB barriers ever existed:
+# they are a hard-coded literal, with no qfep output behind them.
+#
+# Its residue mapping is WRONG. It maps L18A -> ASN18A, i.e. a leucine onto an
+# asparagine, and carries a barrier for "ASN19A", a label with no structure and
+# no residue. Correcting the mapping moves the headline correlation from
+# Pearson -0.320 to -0.408 (Spearman -0.247 to -0.386).
+#
+# The canonical mapping, derived from the coordinates of all 18 mutant
+# structures, is campaign/mapping.csv.  See campaign/MAPPING_FINDINGS.md.
+#
+# The file is left unpatched on purpose, as the record of where the published
+# numbers came from.
+# ---------------------------------------------------------------------------
+
 import pandas as pd
 import matplotlib.pyplot as plt
 import numpy as np

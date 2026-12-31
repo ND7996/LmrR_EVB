@@ -1,0 +1,3 @@
+# pip-only extras layered on top of env/environment.yml.
+# Keep this file empty-but-present rather than deleting it: environment.yml
+# references it, and it is the hook for anything conda-forge does not ship.
